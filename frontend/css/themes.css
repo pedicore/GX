@@ -8,6 +8,15 @@
   --bg-files: rgba(23, 37, 54, 0.78);
   --files-border: rgba(100, 140, 170, 0.22);
 
+
+   --text-secondary: #94a3b8;
+    --chart-grid: rgba(148, 163, 184, 0.10);
+
+    --chart-cpu: #38bdf8;
+    --chart-ram: #a78bfa;
+    --chart-disk: #34d399;
+    --chart-gpu: #fbbf24;
+
   /* Buttons */
   --btn-bg: #273449;
   --btn-text: #cbd5e1;
@@ -32,8 +41,17 @@
   --bg-secondary: #ffffff;
   --text-primary: #0f172a;
   --accent: #2563eb;
-  --bg-files: rgba(255, 255, 255, 0.65);
-  --files-border: rgba(148, 163, 184, 0.45);
+  --bg-files: rgba(235, 244, 255, 0.82);
+  --files-border: rgba(148, 163, 184, 0.4);
+
+
+   --text-secondary: #64748b;
+    --chart-grid: rgba(148, 163, 184, 0.25);
+
+    --chart-cpu: #2563eb;
+    --chart-ram: #7c3aed;
+    --chart-disk: #059669;
+    --chart-gpu: #d97706;
 
   /* Buttons */
   --btn-bg: #e2e8f0;
@@ -60,6 +78,15 @@
   --accent: #0ea5e9;
   --bg-files: rgba(17, 25, 35, 0.78);
   --files-border: rgba(85, 110, 145, 0.25);
+
+  /* chart colors */
+  --text-secondary: #8b949e;
+    --chart-grid: rgba(148, 163, 184, 0.08);
+
+    --chart-cpu: #0ea5e9;
+    --chart-ram: #a78bfa;
+    --chart-disk: #2dd4bf;
+    --chart-gpu: #f59e0b;
 
   /* Buttons */
   --btn-bg: #21262d;

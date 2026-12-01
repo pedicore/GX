@@ -34,7 +34,7 @@
             </button>
             <nav class="nav">
                 <div class="buttonDisplay">
-                    <button class="active" type="button"><span>Dashboard</span><svg xmlns="http://www.w3.org/2000/svg"
+                    <button class="active" type="button" data-page="dashboard"><svg xmlns="http://www.w3.org/2000/svg"
                             width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                             class="lucide lucide-layout-dashboard preview-icon">
@@ -42,30 +42,30 @@
                             <rect width="7" height="5" x="14" y="3" rx="1" />
                             <rect width="7" height="9" x="14" y="12" rx="1" />
                             <rect width="7" height="5" x="3" y="16" rx="1" />
-                        </svg></button>
-                    <button type="button"><span>Processes</span> <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                        </svg><span>Dashboard</span></button>
+                    <button type="button" data-page="processes"> <svg xmlns="http://www.w3.org/2000/svg" width="24"
                             height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu preview-icon">
                             <path d="M4 5h16" />
                             <path d="M4 12h16" />
                             <path d="M4 19h16" />
-                        </svg></button>
-                    <button type="button"><span>Performance</span>
+                        </svg><span>Processes</span></button>
+                    <button type="button" data-page="password">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                             class="lucide lucide-square-activity preview-icon">
                             <rect width="18" height="18" x="3" y="3" rx="2" />
                             <path d="M17 12h-2l-2 5-2-10-2 5H7" />
-                        </svg>
+                        </svg><span>Password Manager</span>
                     </button>
-                    <button type="button"><span>Settings</span>
+                    <button type="button" data-page="settings">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                             class="lucide lucide-settings preview-icon">
                             <path
                                 d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
                             <circle cx="12" cy="12" r="3" />
-                        </svg>
+                        </svg><span>Settings</span>
                     </button>
                     <div class="theme-section">
                         <button id="themeBtn" class="theme-toggle">
@@ -96,40 +96,172 @@
             </nav>
         </aside>
         <!-- Main , Header -->
-        <main>
+        <main id="page-content">
             <header>
                 <h1 class="hedearTitle">Dashboard</h1>
             </header>
             <div id="overview">
                 <div id="system-cards">
-
-
                 </div>
 
-
+            </div>
+            <div class="chart-header">
+                <h2>System Performance</h2>
+                <p>Real-time system resource monitoring</p>
             </div>
             <div class="chart-container">
-                <h3>CPU Usage</h3>
-                <div class="chart-area">
-                    <canvas id="cpu-chart"></canvas>
+                <!-- change bar -->
+                <div id="chartChange">
+                    <button id="allBtn" class="chart-btn active" data-chart="all">
+                        <h3>All</h3>
+                    </button>
+                    <button class="chart-btn" data-chart="cpu">
+                        <h3>CPU </h3>
+                    </button>
+                    <button class="chart-btn" data-chart="ram">
+                        <h3>Ram </h3>
+                    </button>
+                    <button class="chart-btn" data-chart="disk">
+                        <h3>Disk </h3>
+                    </button>
+                    <button class="chart-btn" data-chart="graphic">
+                        <h3>GPU</h3>
+                    </button>
                 </div>
-                <div class="chart-area">
-                    <h3>Ram Usage</h3>
+                <!-- charts -->
+                <div class="charts-grid">
+                    <div class="chart-area" data-chart="cpu">
+
+                        <div class="performance-header">
+
+                            <div class="performance-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-cpu preview-icon">
+
+                                    <path d="M12 20v2" />
+                                    <path d="M12 2v2" />
+                                    <path d="M17 20v2" />
+                                    <path d="M17 2v2" />
+                                    <path d="M2 12h2" />
+                                    <path d="M2 17h2" />
+                                    <path d="M2 7h2" />
+                                    <path d="M20 12h2" />
+                                    <path d="M20 17h2" />
+                                    <path d="M20 7h2" />
+                                    <path d="M7 20v2" />
+                                    <path d="M7 2v2" />
+                                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                                    <rect x="8" y="8" width="8" height="8" rx="1" />
+
+                                </svg>
+
+                                <h3>CPU</h3>
+                            </div>
+
+                            <div class="usage-circle" id="cpu-circle">
+                                <span id="cpu-value">0%</span>
+                            </div>
+
+                        </div>
+
+                        <div class="chart-canvas">
+                            <canvas id="cpu-chart"></canvas>
+                        </div>
+
+                    </div>
+
+                    <div class="chart-area" data-chart="ram">
+
+                        <div class="performance-header">
+
+                            <div class="performance-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-memory-stick preview-icon">
+
+                                    <path d="M6 19v-3" />
+                                    <path d="M10 19v-3" />
+                                    <path d="M14 19v-3" />
+                                    <path d="M18 19v-3" />
+                                    <path d="M8 11V9" />
+                                    <path d="M16 11V9" />
+                                    <path d="M12 11V9" />
+                                    <path d="M2 15h20" />
+                                    <rect x="2" y="5" width="20" height="11" rx="2" />
+
+                                </svg>
+
+                                <h3>RAM</h3>
+                            </div>
+
+                            <div class="usage-circle" id="ram-circle">
+                                <span id="ram-value">0%</span>
+                            </div>
+
+                        </div>
+
+                        <div class="chart-canvas">
+                            <canvas id="ram-chart"></canvas>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- <div class="chart-area" data-chart="disk">
+                    <h3>Disk Usage</h3>
                     <canvas id="ram-chart"></canvas>
                 </div>
+                <div class="chart-area" data-chart="graphic">
+                    <h3>graphic Usage</h3>
+                    <canvas id="ram-chart"></canvas>
+                </div> -->
             </div>
 
+            <h2 id="activityHeader">Recent Activityes</h2>
             <div class="parent-file">
                 <div class="recent-file" id="file">
-                    <button id="activityBtn">Recent Activityes
-                        <svg xmlns="http://www.w3.org/2000/svg" id="arrow" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                            class="lucide lucide-arrow-down preview-icon">
+                    <button id="activityBtn">See More
+
+                        <svg xmlns="http://www.w3.org/2000/svg" id="arrow" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" class="lucide lucide-arrow-down preview-icon">
                             <path d="M12 5v14" />
                             <path d="m19 12-7 7-7-7" />
                         </svg>
-                    </button>
 
+                    </button>
+                    <div id="activityList">
+
+                        <div class="activity-container">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-folder preview-icon">
+                                <path
+                                    d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+                            </svg>
+                            <div>
+                                <span>Lorem ipsum dolor sit amet consectetur adipisicing elit. Necessitatibus recusandae
+                                    nobis sint aperiam explicabo corrupti fugit vero, minima odit. Architecto excepturi
+                                    dolorum eaque inventore odio nulla enim nostrum expedita earum?</span>
+
+                                <span>Lorem ipsum dolor sit amet consectetur adipisicing elit. Necessitatibus recusandae
+                                    nobis sint aperiam explicabo corrupti fugit vero, minima odit. Architecto excepturi
+                                    dolorum eaque inventore odio nulla enim nostrum expedita earum?</span>
+
+                                <span>Lorem ipsum dolor sit amet consectetur adipisicing elit. Necessitatibus recusandae
+                                    nobis sint aperiam explicabo corrupti fugit vero, minima odit. Architecto excepturi
+                                    dolorum eaque inventore odio nulla enim nostrum expedita earum?</span>
+
+
+                                <span>Lorem ipsum dolor sit amet consectetur adipisicing elit. Necessitatibus recusandae
+                                    nobis sint aperiam explicabo corrupti fugit vero, minima odit. Architecto excepturi
+                                    dolorum eaque inventore odio nulla enim nostrum expedita earum?</span>
+
+
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -138,10 +270,11 @@
 
     </div>
 
-
     <script src="js/vendor/chart.umd.min.js"></script>
+    <script src="js/chart-control.js"></script>
+    <script src="./js/router.js"></script>
     <script src="./js/main.js"></script>
-    <script src="./js/components/SystemCard.js"></script>
+    <script src="./js/components/chart-components.js"></script>
     <script src="./js/theme.js"></script>
 </body>
 

@@ -1,3 +1,4 @@
+
 #include <windows.h>
 
 #include <QApplication>
@@ -9,7 +10,7 @@
 #include "PasswordManager.h"
 #include "WebViewManager.h"
 
-int main(int argc, char* argv[]) {
+int main(int argc, char *argv[]) {
   HRESULT comResult = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
 
   if (FAILED(comResult)) {
@@ -28,9 +29,7 @@ int main(int argc, char* argv[]) {
     GXRecordManager manager;
 
     PasswordManager record1("test_pass_1", "GitHub account", "", "GitHub");
-
     PasswordManager record2("test_pass_2", "Email account", "", "Gmail");
-
     PasswordManager record3("test_pass_3", "Discord account", "", "Discord");
 
     manager.add_record(record1);
@@ -38,10 +37,10 @@ int main(int argc, char* argv[]) {
     manager.add_record(record3);
 
     std::cout << "\n=== GX Day 6 Test ===\n";
-
     std::cout << "Total records: " << manager.getRecordCount() << '\n';
 
-    //
+    // Find by ID Test
+
     std::cout << "\n=== Find by ID Test ===\n";
 
     std::cout << "GitHub ID: " << record1.get_id() << '\n';
@@ -52,14 +51,18 @@ int main(int argc, char* argv[]) {
     manager.find_record(record2.get_id());
     manager.find_record(record3.get_id());
 
+    // Update Record Test
+
     std::cout << "\n=== Update Record Test ===\n";
-    //
+
     bool updated = manager.update_record(record1.get_id(), "GitHub - Updated");
 
     std::cout << "Update successful: " << std::boolalpha << updated << '\n';
 
     manager.find_record(record1.get_id());
-    //
+
+    // Remove Record Test
+
     std::cout << "\n=== Remove Record Test ===\n";
 
     bool removed = manager.remove_record(record2.get_id());
@@ -72,18 +75,19 @@ int main(int argc, char* argv[]) {
     std::cout << "\nSearching for deleted record:\n";
     manager.find_record(record2.get_id());
 
-    //
     bool removedAgain = manager.remove_record(record2.get_id());
 
     std::cout << "Remove again: " << std::boolalpha << removedAgain << '\n';
 
     std::cout << "Final record count: " << manager.getRecordCount() << '\n';
 
+    // WebView2 Test
+
     QWidget window;
     window.setWindowTitle("GX - WebView2 Test");
     window.resize(900, 600);
 
-    auto* layout = new QVBoxLayout(&window);
+    auto *layout = new QVBoxLayout(&window);
     layout->setContentsMargins(0, 0, 0, 0);
 
     QWidget browserHost;

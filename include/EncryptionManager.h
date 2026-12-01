@@ -1,7 +1,9 @@
+
 #pragma once
 
+#include <array>
+
 class EncryptionManager {
- private:
-  /* data */
  public:
+  std::array<unsigned char, 32> generateKey();
 };

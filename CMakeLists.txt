@@ -16,11 +16,12 @@ add_executable(GX
     src/WebViewManager.cpp
     src/PasswordManager.cpp
     src/GXRecordManager.cpp
-    src/UUIDGenerator.cpp)
+    src/UUIDGenerator.cpp
+    src/EncryptionManager.cpp)
 
 
 target_include_directories(GX PRIVATE include)
-target_link_libraries(GX PRIVATE Qt6::Widgets SQLite3::SQLite3 Rpcrt4)
+target_link_libraries(GX PRIVATE Qt6::Widgets SQLite3::SQLite3 Rpcrt4 bcrypt)
 
 add_executable(SQLiteTest src/SQLiteTest.cpp)
 add_executable(UUIDTest src/UUIDTest.cpp)

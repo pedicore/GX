@@ -1,6 +1,6 @@
 
 #pragma once
-
+#ifdef _WIN32
 #include <WebView2.h>
 #include <windows.h>
 
@@ -86,3 +86,4 @@ class WebViewManager {
   void onControllerCreated(HRESULT result, ICoreWebView2Controller* ctrl);
   void resize();
 };
+#endif // _WIN32

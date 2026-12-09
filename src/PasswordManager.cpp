@@ -21,7 +21,11 @@ PasswordManager::PasswordManager(std::string const& p, std::string const& n,
 
   std::tm local_time{};
 
+#ifdef _WIN32
   if (localtime_s(&local_time, &raw_time) != 0) {
+#else
+  if (localtime_r(&raw_time, &local_time) == nullptr) {
+#endif
     date_of_creation = "Unknown";
   } else {
     std::ostringstream dateStream;

@@ -1,5 +1,7 @@
 
+#ifdef _WIN32
 #include <windows.h>
+#endif
 
 #include <QApplication>
 #include <QVBoxLayout>
@@ -8,9 +10,14 @@
 
 #include "GXRecordManager.h"
 #include "PasswordManager.h"
+#ifdef _WIN32
 #include "WebViewManager.h"
+#else
+#include "LinuxWebView.h"
+#endif
 
 int main(int argc, char *argv[]) {
+#ifdef _WIN32
   HRESULT comResult = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
 
   if (FAILED(comResult)) {
@@ -19,6 +26,7 @@ int main(int argc, char *argv[]) {
     return 1;
   }
 
+#endif
   int exitCode = 1;
 
   {
@@ -84,12 +92,13 @@ int main(int argc, char *argv[]) {
     // WebView2 Test
 
     QWidget window;
-    window.setWindowTitle("GX - WebView2 Test");
+    window.setWindowTitle("GX - Web Bridge Test");
     window.resize(900, 600);
 
     auto *layout = new QVBoxLayout(&window);
     layout->setContentsMargins(0, 0, 0, 0);
 
+#ifdef _WIN32
     QWidget browserHost;
     layout->addWidget(&browserHost);
 
@@ -106,10 +115,16 @@ int main(int argc, char *argv[]) {
       std::cout << "Cannot start WebView2\n";
     }
 
+#else
+    layout->addWidget(createLinuxWebView(&window));
+    window.show();
+#endif
     exitCode = app.exec();
   }
 
+#ifdef _WIN32
   CoUninitialize();
+#endif
 
   return exitCode;
 }

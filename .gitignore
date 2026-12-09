@@ -1,5 +1,9 @@
 # CMake build files
 build/
+build-linux/
+build-windows/
+build-native/
+
 cmake-build-*/
 CMakeFiles/
 CMakeCache.txt

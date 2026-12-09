@@ -1,7 +1,8 @@
 #include "UUIDGenerator.h"
 
-#include <rpc.h>
+#ifdef _WIN32
 #include <windows.h>
+#include <rpc.h>
 
 #include <stdexcept>
 #include <string>
@@ -28,3 +29,10 @@ std::string generateUUID() {
   RpcStringFreeA(&uuidstring);
   return finalUUID;
 }
+
+#else
+#include <QUuid>
+std::string generateUUID() {
+  return QUuid::createUuid().toString(QUuid::WithoutBraces).toStdString();
+}
+#endif

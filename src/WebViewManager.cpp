@@ -1,4 +1,6 @@
 
+#ifdef _WIN32
+
 #include "WebViewManager.h"
 
 #include <QByteArray>
@@ -368,3 +370,4 @@ WebViewManager::~WebViewManager() {
     lib_handler = nullptr;
   }
 }
+#endif // _WIN32
